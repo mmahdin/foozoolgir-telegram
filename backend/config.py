@@ -1,36 +1,31 @@
-"""
-تنظیمات اصلی پروژه فضولگیر تلگرام
-"""
-from pydantic_settings import BaseSettings
-from typing import Optional
+import os
+from dotenv import load_dotenv
 
+load_dotenv()
 
-class Settings(BaseSettings):
-    # ربات تلگرام
-    BOT_TOKEN: str = "YOUR_BOT_TOKEN_HERE"
-    BOT_USERNAME: str = "foozoolgir_bot"
-    ADMIN_TELEGRAM_ID: int = 0
+# ─── Bot ───────────────────────────────────────────────────
+BOT_TOKEN = os.getenv("BOT_TOKEN", "")
+BOT_USERNAME = os.getenv("BOT_USERNAME", "")
 
-    # سرور
-    API_BASE_URL: str = "http://localhost:8000"
-    API_PORT: int = 8000
-    DEBUG: bool = True
+# ─── Server ────────────────────────────────────────────────
+HOST = os.getenv("HOST", "0.0.0.0")
+PORT = int(os.getenv("PORT", "8000"))
+FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:3000")
 
-    # امنیت
-    SECRET_KEY: str = "change-this-secret-key-in-production"
+# ─── Data Paths ────────────────────────────────────────────
+DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
+USERS_DIR = os.path.join(DATA_DIR, "users")
+MESSAGES_DIR = os.path.join(DATA_DIR, "messages")
+PROFILE_PHOTOS_DIR = os.path.join(DATA_DIR, "profile_photos")
+MEDIA_DIR = os.path.join(DATA_DIR, "media")
 
-    # دیتابیس
-    DATABASE_URL: str = "sqlite+aiosqlite:///./foozoolgir.db"
+LINKS_FILE = os.path.join(DATA_DIR, "links.json")
+LINK_MAP_FILE = os.path.join(DATA_DIR, "link_map.json")
+SENT_MESSAGES_FILE = os.path.join(DATA_DIR, "sent_messages.json")
+SPECIAL_MESSAGES_FILE = os.path.join(DATA_DIR, "special_messages.json")
+BOT_MESSAGES_FILE = os.path.join(DATA_DIR, "bot_messages.json")
+BLOCKED_LINKS_FILE = os.path.join(DATA_DIR, "blocked_links.json")
 
-    # وب‌هوک
-    WEBHOOK_URL: Optional[str] = None
-
-    # محدودیت‌ها
-    MAX_LINKS_PER_USER: int = 10
-
-    class Config:
-        env_file = ".env"
-        env_file_encoding = "utf-8"
-
-
-settings = Settings()
+# ─── Ensure dirs exist ─────────────────────────────────────
+for _dir in [DATA_DIR, USERS_DIR, MESSAGES_DIR, PROFILE_PHOTOS_DIR, MEDIA_DIR]:
+    os.makedirs(_dir, exist_ok=True)
